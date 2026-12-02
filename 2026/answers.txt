@@ -2,6 +2,8 @@ puzzle01:
   183804900
   205555632
 puzzle02:
+  3485
+  6013
 puzzle03:
 puzzle04:
 puzzle05:
