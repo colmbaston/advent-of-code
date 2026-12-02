@@ -66,3 +66,9 @@ test_2025:
   script: bash ./check.sh 2025
   rules:
   - changes: [2025/**/*, aoc/**/*]
+
+test_2026:
+  stage:  test
+  script: bash ./check.sh 2026
+  rules:
+  - changes: [2026/**/*, aoc/**/*]
