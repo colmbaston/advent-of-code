@@ -1,4 +1,4 @@
-#![feature(box_patterns)]
+#![feature(deref_patterns)]
 
 use std::collections::HashMap;
 
@@ -15,7 +15,7 @@ fn main()
 
     monkeys.remove("humn");
     Expr::Var("root").eval(&mut monkeys);
-    if let Expr::Op(_, box lhs, box rhs) = Expr::Var("root").build_tree(&monkeys)
+    if let Expr::Op(_, deref!(lhs), deref!(rhs)) = Expr::Var("root").build_tree(&monkeys)
     {
         let humn = match (lhs, rhs)
         {
@@ -32,17 +32,17 @@ fn solve(acc : i64, expr : Expr) -> Option<i64>
 {
     match expr
     {
-        Expr::Op(Op::Add, lhs, box Expr::Int(l)) => solve(acc - l, *lhs),
-        Expr::Op(Op::Add, box Expr::Int(k), rhs) => solve(acc - k, *rhs),
+        Expr::Op(Op::Add, lhs, deref!(Expr::Int(l))) => solve(acc - l, *lhs),
+        Expr::Op(Op::Add, deref!(Expr::Int(k)), rhs) => solve(acc - k, *rhs),
 
-        Expr::Op(Op::Sub, lhs, box Expr::Int(l)) => solve(acc + l, *lhs),
-        Expr::Op(Op::Sub, box Expr::Int(k), rhs) => solve(k - acc, *rhs),
+        Expr::Op(Op::Sub, lhs, deref!(Expr::Int(l))) => solve(acc + l, *lhs),
+        Expr::Op(Op::Sub, deref!(Expr::Int(k)), rhs) => solve(k - acc, *rhs),
 
-        Expr::Op(Op::Mul, lhs, box Expr::Int(l)) => solve(acc / l, *lhs),
-        Expr::Op(Op::Mul, box Expr::Int(k), rhs) => solve(acc / k, *rhs),
+        Expr::Op(Op::Mul, lhs, deref!(Expr::Int(l))) => solve(acc / l, *lhs),
+        Expr::Op(Op::Mul, deref!(Expr::Int(k)), rhs) => solve(acc / k, *rhs),
 
-        Expr::Op(Op::Div, lhs, box Expr::Int(l)) => solve(acc * l, *lhs),
-        Expr::Op(Op::Div, box Expr::Int(k), rhs) => solve(k / acc, *rhs),
+        Expr::Op(Op::Div, lhs, deref!(Expr::Int(l))) => solve(acc * l, *lhs),
+        Expr::Op(Op::Div, deref!(Expr::Int(k)), rhs) => solve(k / acc, *rhs),
 
         Expr::Var(_) => Some(acc),
         _            => None
