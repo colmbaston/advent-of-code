@@ -5,6 +5,8 @@ puzzle02:
   3485
   6013
 puzzle03:
+  380
+  1980
 puzzle04:
 puzzle05:
 puzzle06:
