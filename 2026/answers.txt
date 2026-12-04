@@ -8,6 +8,8 @@ puzzle03:
   380
   1980
 puzzle04:
+  8027
+  1696
 puzzle05:
 puzzle06:
 puzzle07:
