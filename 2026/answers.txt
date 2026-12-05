@@ -11,6 +11,8 @@ puzzle04:
   8027
   1696
 puzzle05:
+  25131
+  40235559
 puzzle06:
 puzzle07:
 puzzle08:
