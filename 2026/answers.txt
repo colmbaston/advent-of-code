@@ -17,6 +17,8 @@ puzzle06:
   972
   36,53
 puzzle07:
+  17517,15487
+  15699,13150
 puzzle08:
 puzzle09:
 puzzle10:
