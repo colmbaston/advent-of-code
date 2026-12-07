@@ -1,62 +1,61 @@
+#![feature(complex_numbers)]
 mod linear;
-use num::{ Complex, BigRational };
-use std::collections::{ HashMap, HashSet };
+use std::num::Complex;
+use std::collections::HashMap;
 
 fn main()
 {
-    let input  = include_str!("../input.txt").lines().map(Location::parse).collect::<Vec<(&str, Location)>>();
+    let input = include_str!("../input.txt").lines().map(Location::parse).collect::<Vec<(&str, Location)>>();
 
-    let mut vars = HashSet::new();
-    for (v1, loc) in input.iter()
+    let mut vars = HashMap::new();
+    let mut new_var = |v|
+    {
+        let ix = vars.len();
+        vars.entry(v).or_insert(ix);
+    };
+    for &(v1, loc) in input.iter()
     {
         match loc
         {
-            Location::Absolute(_, _)     => vars.extend([v1]),
-            Location::Relative(_, _, v2) => vars.extend([v1, v2]),
-            Location::Between(v2, v3)    => vars.extend([v1, v2, v3])
+            Location::Absolute(_, _)     =>   new_var(v1),
+            Location::Relative(_, _, v2) => { new_var(v1); new_var(v2) },
+            Location::Between(v2, v3)    => { new_var(v1); new_var(v2); new_var(v3) }
         }
     }
-    let vars = vars.into_iter().zip(0..).collect::<HashMap<&str, usize>>();
 
     let mut matrix = Vec::new();
     for &(s, loc) in input.iter()
     {
-        let mut row = vec![complex(0, 0) ; vars.len()];
-        row[vars[s]] = complex(1, 0);
+        let mut row = vec![Complex::new(0.0, 0.0) ; vars.len()];
+        row[vars[s]] = Complex::new(1.0, 0.0);
         match loc
         {
             Location::Absolute(x, y) =>
             {
-                row.push(complex(x, y))
+                row.push(Complex::new(x as f64, y as f64))
             },
             Location::Relative(dx, dy, a) =>
             {
-                row.push(complex(dx, dy));
-                row[vars[a]] = complex(-1, 0);
+                row.push(Complex::new(dx as f64, dy as f64));
+                row[vars[a]] = Complex::new(-1.0, 0.0);
             },
             Location::Between(a, b) =>
             {
-                row.push(complex(0, 0));
-                row[vars[a]] = complex(-1, 0) / complex(2, 0);
-                row[vars[b]] = complex(-1, 0) / complex(2, 0);
+                row.push(Complex::new(0.0, 0.0));
+                row[vars[a]] = Complex::new(-0.5, 0.0);
+                row[vars[b]] = Complex::new(-0.5, 0.0);
             }
         }
         matrix.push(row);
     }
 
     let (pivots, _) = linear::echelon_form(&mut matrix);
-    let mut solution = vec![complex(0, 0) ; vars.len()];
+    let mut solution = vec![Complex::new(0.0, 0.0) ; vars.len()];
     linear::back_substitute(&matrix, &pivots, &mut solution);
     let shovel = &solution[vars["SHOVEL"]];
-    println!("{},{}", shovel.re.numer(), shovel.im.numer());
+    println!("{},{}", shovel.re, shovel.im);
     let x = &solution[vars["X"]];
-    println!("{},{}", x.re.numer(), x.im.numer());
-}
-
-fn complex(real : i32, imag : i32) -> Complex<BigRational>
-{
-    Complex::new(BigRational::from_integer(real.into()),
-                 BigRational::from_integer(imag.into()))
+    println!("{},{}", x.re, x.im);
 }
 
 #[derive(Copy, Clone)]
