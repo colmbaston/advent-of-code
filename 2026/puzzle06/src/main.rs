@@ -28,7 +28,7 @@ fn main()
     rest.sort_unstable_by_key(|(c, _)| first[0].1[c]);
     if let [top_left, top_right, ..] = corners.as_slice()
     {
-        let side_length = (input.len() as f64).sqrt() as i32 - 1;
+        let side_length = input.len().isqrt() as i32 - 1;
         println!("{}", input.iter()
                             .find(|(l, _)| top_left.1[l]  == side_length
                                         && top_right.1[l] == side_length)
