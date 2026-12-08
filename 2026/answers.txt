@@ -20,6 +20,8 @@ puzzle07:
   17517,15487
   15699,13150
 puzzle08:
+  qckhtgkcntgrrkhh
+  kgthkrqtncthkrqc
 puzzle09:
 puzzle10:
 puzzle11:
