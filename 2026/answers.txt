@@ -23,6 +23,8 @@ puzzle08:
   qckhtgkcntgrrkhh
   kgthkrqtncthkrqc
 puzzle09:
+  8151236441
+  8828099725
 puzzle10:
 puzzle11:
 puzzle12:
