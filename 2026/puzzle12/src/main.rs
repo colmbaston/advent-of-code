@@ -100,18 +100,19 @@ impl Room
         {
             visited.clear();
             queue.clear();
-            queue.push((Reverse(0), start, start_dir));
-            'outer: while let Some((Reverse(steps), pos@(x, y), i)) = queue.pop()
+            queue.push((Reverse(0), start_dir, start));
+            'outer: while let Some((Reverse(steps), i, pos@(x, y))) = queue.pop()
             {
                 if !visited.insert((pos, i)) { continue }
                 let room = self.recursive[y as usize][x as usize];
 
-                for (j, mid) in mids.into_iter().enumerate()
+                for (j, mid) in mids.into_iter().enumerate().skip(start_dir+1)
                 {
-                    if start_dir != j && pos == mid
+                    if pos == mid
                     && let Some(dist) = dist_map[&room][i][j]
                     {
                         dists[start_dir][j] = Some(steps+dist);
+                        dists[j][start_dir] = Some(steps+dist);
                         continue 'outer
                     }
                 }
@@ -125,7 +126,7 @@ impl Room
                     let opposite = (j + 2) % 4;
                     if let Some(dist) = dist_map[&room][i][j]
                     {
-                        queue.push((Reverse(steps+dist), next, opposite));
+                        queue.push((Reverse(steps+dist), opposite, next));
                     }
                 }
             }
